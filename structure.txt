@@ -1,0 +1,68 @@
+.
+├── .gitignore
+├── .https
+│   └── api.http
+├── app.log
+├── cmd
+│   ├── main.go
+│   └── migrate
+│       └── migrate.go
+├── docker-compose.yaml
+├── go.mod
+├── go.sum
+├── internal
+│   ├── actions
+│   │   ├── post
+│   │   │   └── post_action.go
+│   │   └── tag
+│   │       └── tag_action.go
+│   ├── controllers
+│   │   ├── auth
+│   │   │   └── auth_controller.go
+│   │   ├── base_controller.go
+│   │   ├── post
+│   │   │   └── post_controller.go
+│   │   └── tag
+│   │       └── tag_controller.go
+│   ├── initializer
+│   │   ├── db.go
+│   │   ├── env.go
+│   │   ├── logs.go
+│   │   └── validator.go
+│   ├── middleware
+│   │   └── required_auth.go
+│   ├── models
+│   │   ├── post.go
+│   │   ├── tag.go
+│   │   └── user.go
+│   ├── requests
+│   │   ├── post
+│   │   │   ├── post_create_request.go
+│   │   │   └── post_update_request.go
+│   │   ├── tag
+│   │   │   ├── create_tag_request.go
+│   │   │   └── update_tag_request.go
+│   │   └── user
+│   │       ├── login_user_request.go
+│   │       └── register_user_request.go
+│   ├── responses
+│   │   ├── post
+│   │   │   └── post_response.go
+│   │   ├── tag
+│   │   │   └── index_tag_response.go
+│   │   └── web_response.go
+│   ├── routes
+│   │   ├── auth.go
+│   │   ├── posts.go
+│   │   └── utils.go
+│   ├── utils
+│   │   ├── bind_and_validate.go
+│   │   ├── jwt.go
+│   │   └── mail.go
+│   └── views
+├── public
+├── redme.md
+├── structure.txt
+└── todo.txt
+
+26 directories, 40 files

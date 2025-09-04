@@ -1,0 +1,42 @@
+### hello world
+GET http://localhost:8080/ping
+Content-Type: application/json
+
+###
+POST http://localhost:8080/posts
+Content-Type: application/json
+
+{
+    "title":"Some",
+    "Body":"Some body"
+}
+
+###
+GET http://localhost:8080/posts
+Content-Type: application/json
+
+
+###
+GET http://localhost:8080/posts/2
+Content-Type: application/json
+
+###
+POST http://localhost:8080/posts/2
+Content-Type: application/json
+
+{
+    "title":"Updated title",
+    "Body":"Changed body"
+}
+
+###
+DELETE  http://localhost:8080/posts/4
+Content-Type: application/json
+
+###
+GET  http://localhost:8080/run
+Content-Type: application/json
+
+###
+GET http://localhost:8080/run-mail
+Content-Type: application/json

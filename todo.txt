@@ -1,0 +1,35 @@
+- go mod init {project}
+
+- go get github.com/rs/zerolog/log
+- go install github.com/rs/zerolog/log
+
+- go install github.com/githubnemo/CompileDaemon@latest
+- go get github.com/joho/godotenv
+
+- go install github.com/joho/godotenv/cmd/godotenv@latest
+
+- go get -u github.com/gin-gonic/gin
+- go install github.com/gin-gonic/gin@latest
+
+- go get -u gorm.io/gorm
+# - go get -u gorm.io/driver/sqlite
+- go get -u gorm.io/driver/postgres
+
+- go get github.com/go-playground/validator/v10
+- go install "github.com/go-playground/validator/v10"
+
+- go get gopkg.in/gomail.v2
+- go get github.com/golang-jwt/jwt/v5
+
+- go get github.com/gin-contrib/cors
+
+- go get .
+
+
+
+
+
+
+
+
+- CompileDaemon -command="./tchat"
