@@ -13,3 +13,10 @@ var DefaultDbFailed = ApiResponse{
 	Message: "Database operation failed",
 	Data:    nil,
 }
+
+var NotFoundResponse = ApiResponse{
+	Code:    404,
+	Status:  "error",
+	Message: "Not found",
+	Data:    nil,
+}

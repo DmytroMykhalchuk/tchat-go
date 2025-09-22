@@ -12,10 +12,7 @@ type PostController struct {
 }
 
 func (pc *PostController) Create(c *gin.Context) {
-	reqBody, ok := utils.BindAndValidate[PostIndexRequest](c)
-	if !ok {
-		return
-	}
+	reqBody := utils.BindAndValidate[PostIndexRequest](c)
 
 	response := pc.Action.Create(reqBody)
 
@@ -38,10 +35,7 @@ func (pc *PostController) Show(c *gin.Context) {
 }
 
 func (pc *PostController) Update(c *gin.Context) {
-	reqBody, ok := utils.BindAndValidate[PostUpdateRequest](c)
-	if !ok {
-		return
-	}
+	reqBody := utils.BindAndValidateJSON[PostUpdateRequest](c)
 
 	id := c.Param("id")
 

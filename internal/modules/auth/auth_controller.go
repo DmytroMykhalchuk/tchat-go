@@ -22,8 +22,7 @@ type AuthController struct {
 }
 
 func (ac *AuthController) Login(ctx *gin.Context) {
-	reqBody, ok := utils.BindAndValidate[LoginUserRequest](ctx)
-
+	reqBody, ok := utils.BindAndValidateJSON[LoginUserRequest](ctx)
 	if !ok {
 		return
 	}
@@ -74,17 +73,6 @@ func (ac *AuthController) Login(ctx *gin.Context) {
 		Code:    200,
 		Status:  "success",
 		Message: "Code sended",
-	})
-}
-
-func (ac *AuthController) Me(ctx *gin.Context) {
-	user, _ := ctx.Get("user")
-
-	ac.Controller.FormatResponse(ctx, &utils.ApiResponse{
-		Code:    http.StatusOK,
-		Status:  "success",
-		Message: "Success",
-		Data:    user,
 	})
 }
 
@@ -158,8 +146,7 @@ func (ac *AuthController) RefreshToken(ctx *gin.Context) {
 }
 
 func (ac *AuthController) ResendEmailCode(ctx *gin.Context) {
-	reqBody, ok := utils.BindAndValidate[LoginUserRequest](ctx)
-
+	reqBody, ok := utils.BindAndValidateJSON[LoginUserRequest](ctx)
 	if !ok {
 		return
 	}
@@ -213,8 +200,7 @@ func (ac *AuthController) ResendEmailCode(ctx *gin.Context) {
 }
 
 func (ac *AuthController) ConfirmEmailCode(ctx *gin.Context) {
-	reqBody, ok := utils.BindAndValidate[ConfirmEmailCode](ctx)
-
+	reqBody, ok := utils.BindAndValidateJSON[ConfirmEmailCode](ctx)
 	if !ok {
 		return
 	}
@@ -280,12 +266,11 @@ func (ac *AuthController) Logout(ctx *gin.Context) {
 }
 
 func (ac *AuthController) GoogleAuth(ctx *gin.Context) {
-	reqBody, ok := utils.BindAndValidate[GoogleAuthRequest](ctx)
-
+	reqBody, ok := utils.BindAndValidateJSON[GoogleAuthRequest](ctx)
 	if !ok {
 		return
 	}
-
+	
 	resp, err := http.PostForm("https://oauth2.googleapis.com/token", url.Values{
 		"code":          {reqBody.AuthCode},
 		"client_id":     {os.Getenv("GOOGLE_CLIENT_ID")},
@@ -308,7 +293,7 @@ func (ac *AuthController) GoogleAuth(ctx *gin.Context) {
 
 	var tokenRes map[string]interface{}
 	json.NewDecoder(resp.Body).Decode(&tokenRes)
-
+	utils.Dump(tokenRes)
 	IdToken := tokenRes["id_token"].(string)
 	googleUser, err := VerifyGoogleIDToken(IdToken)
 
