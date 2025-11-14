@@ -1,15 +1,22 @@
 package utils
 
 import (
-	"github.com/davecgh/go-spew/spew"
+	"encoding/json"
+	"fmt"
 	"os"
 )
 
 func Dd(v ...interface{}) {
-	spew.Dump(v...)
+	for _, val := range v {
+		b, _ := json.MarshalIndent(val, "", "  ")
+		fmt.Println(string(b))
+	}
 	os.Exit(1)
 }
 
 func Dump(v ...interface{}) {
-	spew.Dump(v...)
+	for _, val := range v {
+		b, _ := json.MarshalIndent(val, "", "  ")
+		fmt.Println(string(b))
+	}
 }
