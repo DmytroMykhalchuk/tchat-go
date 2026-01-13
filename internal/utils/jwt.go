@@ -1,57 +1,58 @@
 package utils
 
 import (
-	"fmt"
+	"errors"
 	"os"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
 
-type JwtHelper struct{}
-
-var secretKey = []byte("secret-key")
+var secretKey []byte
 
 func init() {
 	secretKey = []byte(os.Getenv("JWT_KEY"))
+	if len(secretKey) == 0 {
+		panic("JWT_KEY is not set")
+	}
 }
 
-func CreateToken(username string) (string, error) {
-	token := jwt.NewWithClaims(jwt.SigningMethodHS256,
-		jwt.MapClaims{
-			"username": username,
-			"exp":      time.Now().Add(time.Hour * 24).Unix(),
-		})
+type Claims struct {
+	Sub uint   `json:"sub"`
+	Username string `json:"username"`
+	jwt.RegisteredClaims
+}
 
-	tokenString, err := token.SignedString(secretKey)
-	if err != nil {
-		return "", err
+func CreateToken(userId uint, username string) (string, error) {
+	claims := Claims{
+		Sub:      userId,
+		Username: username,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(time.Now().Add(24 * time.Hour)),
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+		},
 	}
 
-	return tokenString, nil
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	return token.SignedString(secretKey)
 }
 
-func VerifyToken(tokenString string) error {
-	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+func VerifyToken(tokenString string) (*Claims, error) {
+	token, err := jwt.ParseWithClaims(tokenString, &Claims{}, func(t *jwt.Token) (interface{}, error) {
+		if t.Method.Alg() != jwt.SigningMethodHS256.Alg() {
+			return nil, errors.New("invalid signing algorithm")
+		}
 		return secretKey, nil
 	})
 
 	if err != nil {
-		return err
+		return nil, err
 	}
 
-	if !token.Valid {
-		return fmt.Errorf("invalid token")
+	claims, ok := token.Claims.(*Claims)
+	if !ok || !token.Valid {
+		return nil, errors.New("invalid token")
 	}
 
-	return nil
-}
-
-func GenerateToken(userId uint) (string, error) {
-	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
-		"sub": userId,
-		"exp": time.Now().Add(time.Hour * 2).Unix(),
-	})
-
-	return token.SignedString([]byte(os.Getenv("JWT_KEY")))
+	return claims, nil
 }
